@@ -8,7 +8,7 @@ import Foundation
 
 typealias PlanetsResponse = [PlanetDTO]
 
-struct PlanetDTO: Decodable {
+nonisolated struct PlanetDTO: Decodable, Sendable {
     let name: String
     let rotationPeriod: String
     let orbitalPeriod: String

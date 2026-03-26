@@ -6,11 +6,11 @@
 //
 import Foundation
 
-protocol PlanetService {
+nonisolated protocol PlanetService: Sendable {
     func getAllPlanets() async throws -> PlanetsResponse
 }
 
-class PlanetServiceImpl: PlanetService {
+nonisolated final class PlanetServiceImpl: PlanetService {
     private let apiClient: APIClient
     
     init(apiClient: APIClient) {
