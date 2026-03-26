@@ -15,7 +15,7 @@ struct DeathStarApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            AppView()
         }
         
     }
