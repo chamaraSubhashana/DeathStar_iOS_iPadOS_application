@@ -12,7 +12,7 @@ enum AppScheme: String, CaseIterable {
     case mock
 }
 
-final class AppConfig {
+nonisolated final class AppConfig: Sendable {
     
     static let shared = AppConfig()
     
