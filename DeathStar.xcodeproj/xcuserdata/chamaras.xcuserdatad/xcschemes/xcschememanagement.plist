@@ -4,10 +4,38 @@
 <dict>
 	<key>SchemeUserState</key>
 	<dict>
-		<key>DeathStar.xcscheme_^#shared#^_</key>
+		<key>DEV.xcscheme_^#shared#^_</key>
 		<dict>
 			<key>orderHint</key>
 			<integer>0</integer>
+		</dict>
+		<key>MOCK.xcscheme_^#shared#^_</key>
+		<dict>
+			<key>orderHint</key>
+			<integer>3</integer>
+		</dict>
+		<key>PROD.xcscheme_^#shared#^_</key>
+		<dict>
+			<key>orderHint</key>
+			<integer>2</integer>
+		</dict>
+	</dict>
+	<key>SuppressBuildableAutocreation</key>
+	<dict>
+		<key>5699C3002F7554B1003163CA</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>5699C30F2F7554B3003163CA</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>5699C3192F7554B3003163CA</key>
+		<dict>
+			<key>primary</key>
+			<true/>
 		</dict>
 	</dict>
 </dict>
