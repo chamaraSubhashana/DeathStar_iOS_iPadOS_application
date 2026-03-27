@@ -516,41 +516,64 @@ private struct AboutBottomSheet: View {
 
     let onClose: () -> Void
 
+    private var backgroundColor: Color {
+        colorScheme == .dark ? .black : .white
+    }
+
+    private var foregroundColor: Color {
+        colorScheme == .dark ? .white : .black
+    }
+
     var body: some View {
-        ZStack(alignment: .bottom) {
-            Color.black.opacity(0.24)
+        ZStack(alignment: .topTrailing) {
+            backgroundColor
                 .ignoresSafeArea()
-                .onTapGesture(perform: onClose)
 
-            VStack(spacing: 16) {
-                Capsule()
-                    .fill(Color.secondary.opacity(0.35))
-                    .frame(width: 54, height: 6)
+            VStack(spacing: 20) {
+                Spacer()
 
-                Text("About")
-                    .font(.system(size: 28, weight: .bold, design: .rounded))
+                Text("Applicant")
+                    .font(.system(size: 32, weight: .bold, design: .rounded))
+                    .foregroundStyle(foregroundColor)
 
-                Text("We can fill this sheet next.")
-                    .font(.system(size: 15, weight: .medium, design: .rounded))
-                    .foregroundStyle(.secondary)
+                Image("me")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 180, height: 180)
+                    .clipShape(Circle())
+                    .overlay {
+                        Circle()
+                            .stroke(foregroundColor.opacity(0.1), lineWidth: 1)
+                    }
 
-                Button(action: onClose) {
-                    Text("Close")
-                        .font(.system(size: 15, weight: .semibold, design: .rounded))
-                        .padding(.horizontal, 20)
-                        .padding(.vertical, 12)
-                        .background(.ultraThinMaterial, in: Capsule())
-                }
-                .buttonStyle(.plain)
-                .foregroundStyle(colorScheme == .dark ? .white : .black)
+                Text("Chamara Silva")
+                    .font(.system(size: 26, weight: .bold, design: .rounded))
+                    .foregroundStyle(foregroundColor)
+
+                Link("https://www.linkedin.com/in/chamara-silva-809742217", destination: URL(string: "https://www.linkedin.com/in/chamara-silva-809742217")!)
+                    .font(.system(size: 16, weight: .medium, design: .rounded))
+                    .foregroundStyle(.blue)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 24)
+
+                Spacer()
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .padding(.horizontal, 24)
-            .padding(.top, 14)
-            .padding(.bottom, 34)
-            .frame(maxWidth: .infinity)
-            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 32, style: .continuous))
-            .padding(.horizontal, 12)
-            .padding(.bottom, 8)
+
+            Button(action: onClose) {
+                Image(systemName: "xmark")
+                    .font(.system(size: 16, weight: .bold))
+                    .foregroundStyle(foregroundColor)
+                    .frame(width: 46, height: 46)
+                    .background(.ultraThinMaterial, in: Circle())
+                    .overlay {
+                        Circle()
+                            .stroke(foregroundColor.opacity(0.08), lineWidth: 1)
+                    }
+            }
+            .padding(.top, 18)
+            .padding(.trailing, 20)
         }
     }
 }
