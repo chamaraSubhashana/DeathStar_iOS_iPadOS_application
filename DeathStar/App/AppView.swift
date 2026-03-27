@@ -10,6 +10,19 @@ struct AppView: View {
     
     @StateObject private var coordinator = AppCoordinator()
     @StateObject private var networkMonitor = NetworkMonitor()
+    @StateObject private var vm: ViewModel
+
+    init() {
+        let getAllPlanetsUseCase: any GetAllPlanetsUseCase = DI.shared.resolve()
+        let shouldGateFirstLaunchForInternet = AppConfig.shared.scheme != .mock
+
+        _vm = StateObject(
+            wrappedValue: ViewModel(
+                getAllPlanetsUseCase: getAllPlanetsUseCase,
+                shouldGateFirstLaunchForInternet: shouldGateFirstLaunchForInternet
+            )
+        )
+    }
     
     var body: some View {
         NavigationStack(path: $coordinator.path) {
@@ -26,6 +39,8 @@ struct AppView: View {
                 }
         }
         .environmentObject(coordinator)
+        .environmentObject(vm)
         .environmentObject(networkMonitor)
+        
     }
 }
