@@ -13,6 +13,18 @@ The app shows Star Wars planets, caches them locally with SwiftData, and support
 - Supports a mock mode that reads local JSON instead of calling the real API
 - Includes unit tests and one UI smoke test
 
+## Screenshots
+
+Here are a few sample screens from the app. you can find more in Screenshot folder. There are screen recordings as well.
+
+| Splash | Home |
+| --- | --- |
+| <img src="ScreenShots/IMG_2441.PNG" alt="iPhone splash screen" width="260"> | <img src="ScreenShots/IMG_2442.PNG" alt="iPhone home screen" width="260"> |
+
+| Detail Overlay | iPad Grid |
+| --- | --- |
+| <img src="ScreenShots/IMG_2443.PNG" alt="iPhone planet detail overlay" width="260"> | <img src="ScreenShots/IMG_0052.PNG" alt="iPad home screen grid" width="420"> |
+
 ## Requirements
 
 You need:
