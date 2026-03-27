@@ -50,6 +50,14 @@ final class ViewModel: ObservableObject {
         await runLaunchSequence(isConnected: isConnected)
     }
 
+    func refreshPlanets() async {
+        do {
+            planets = try await getAllPlanetsUseCase.execute(forceRefresh: true)
+        } catch {
+            print("Failed to refresh planets: \(error)")
+        }
+    }
+
     private func runLaunchSequence(isConnected: Bool) async {
         isPreparingLaunch = true
         isReadyForHome = false
