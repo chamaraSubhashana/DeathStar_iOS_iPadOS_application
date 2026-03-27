@@ -5,6 +5,7 @@
 //  Created by chamara on 2026-03-27.
 //
 import SwiftUI
+import UIKit
 
 struct HomeScreenView: View {
     @Environment(\.colorScheme) private var colorScheme
@@ -121,12 +122,16 @@ struct HomeScreenView: View {
         }
         .toolbar(.hidden, for: .navigationBar)
         .safeAreaInset(edge: .bottom) {
-            searchBar
-                .padding(.horizontal, isPad ? 28 : 20)
-                .padding(.top, 8)
-                .padding(.bottom, 12)
-                .background(backgroundColor.opacity(0.001))
+            if selectedPlanet == nil {
+                searchBar
+                    .padding(.horizontal, isPad ? 28 : 20)
+                    .padding(.top, 8)
+                    .padding(.bottom, 12)
+                    .background(backgroundColor.opacity(0.001))
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
         }
+        .animation(.easeInOut(duration: 0.2), value: selectedPlanet == nil)
         .fullScreenCover(isPresented: $isShowingAbout) {
             AboutBottomSheet {
                 isShowingAbout = false
@@ -325,39 +330,32 @@ private enum PlanetSortOption: String, CaseIterable, Identifiable {
 }
 
 private struct PlanetArtworkView: View {
-    let planet: Planet
     let isConnected: Bool
     let size: CGFloat
+    private let imageURL: URL?
+
+    @State private var loadedImage: UIImage?
+    @State private var isLoading = false
+    @State private var didFailToLoad = false
+
+    init(planet: Planet, isConnected: Bool, size: CGFloat) {
+        self.isConnected = isConnected
+        self.size = size
+        self.imageURL = planet.imageURL
+        _loadedImage = State(initialValue: planet.imageURL.flatMap { PlanetImageCache.shared.image(for: $0) })
+    }
 
     var body: some View {
         Group {
-            if isConnected, let imageURL = planet.imageURL {
-                AsyncImage(url: imageURL) { phase in
-                    switch phase {
-                    case .success(let image):
-                        image
-                            .resizable()
-                            .scaledToFill()
-                    case .empty:
-                        ProgressView()
-                            .tint(.secondary)
-                    case .failure:
-                        Image("deathStar")
-                            .resizable()
-                            .scaledToFit()
-                            .padding(size * 0.18)
-                    @unknown default:
-                        Image("deathStar")
-                            .resizable()
-                            .scaledToFit()
-                            .padding(size * 0.18)
-                    }
-                }
-            } else {
-                Image("deathStar")
+            if let loadedImage {
+                Image(uiImage: loadedImage)
                     .resizable()
-                    .scaledToFit()
-                    .padding(size * 0.18)
+                    .scaledToFill()
+            } else if isConnected, imageURL != nil, !didFailToLoad {
+                ProgressView()
+                    .tint(.secondary)
+            } else {
+                fallbackImage
             }
         }
         .frame(width: size, height: size)
@@ -367,6 +365,56 @@ private struct PlanetArtworkView: View {
             Circle()
                 .stroke(Color.white.opacity(0.08), lineWidth: 1)
         }
+        .task(id: imageURL) {
+            await loadImageIfNeeded()
+        }
+    }
+
+    private var fallbackImage: some View {
+        Image("deathStar")
+            .resizable()
+            .scaledToFit()
+            .padding(size * 0.18)
+    }
+
+    private func loadImageIfNeeded() async {
+        guard isConnected, let imageURL, loadedImage == nil, !isLoading else { return }
+
+        if let cachedImage = PlanetImageCache.shared.image(for: imageURL) {
+            loadedImage = cachedImage
+            return
+        }
+
+        didFailToLoad = false
+        isLoading = true
+        defer { isLoading = false }
+
+        do {
+            let (data, _) = try await URLSession.shared.data(from: imageURL)
+
+            guard let image = UIImage(data: data) else { return }
+
+            PlanetImageCache.shared.store(image, for: imageURL)
+            loadedImage = image
+        } catch {
+            didFailToLoad = true
+        }
+    }
+}
+
+private final class PlanetImageCache {
+    static let shared = PlanetImageCache()
+
+    private let cache = NSCache<NSURL, UIImage>()
+
+    private init() {}
+
+    func image(for url: URL) -> UIImage? {
+        cache.object(forKey: url as NSURL)
+    }
+
+    func store(_ image: UIImage, for url: URL) {
+        cache.setObject(image, forKey: url as NSURL)
     }
 }
 
