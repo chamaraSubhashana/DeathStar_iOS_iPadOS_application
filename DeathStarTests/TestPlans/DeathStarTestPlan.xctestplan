@@ -1,0 +1,37 @@
+{
+  "configurations" : [
+    {
+      "id" : "B3597857-EB3F-4C68-AE55-3EF8B861DC6E",
+      "name" : "Default Configuration",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "testTimeoutsEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "selectedTags" : {
+        "includeXCTests" : true
+      },
+      "target" : {
+        "containerPath" : "container:DeathStar.xcodeproj",
+        "identifier" : "5699C30F2F7554B3003163CA",
+        "name" : "DeathStarTests"
+      }
+    },
+    {
+      "selectedTags" : {
+        "includeXCTests" : true
+      },
+      "target" : {
+        "containerPath" : "container:DeathStar.xcodeproj",
+        "identifier" : "5699C3192F7554B3003163CA",
+        "name" : "DeathStarUITests"
+      }
+    }
+  ],
+  "version" : 1
+}

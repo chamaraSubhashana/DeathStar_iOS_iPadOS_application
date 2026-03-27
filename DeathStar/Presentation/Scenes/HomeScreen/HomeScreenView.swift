@@ -145,6 +145,7 @@ struct HomeScreenView: View {
                 Text("Planets")
                     .font(.system(size: isPad ? 34 : 30, weight: .bold, design: .rounded))
                     .foregroundStyle(foregroundColor)
+                    .accessibilityIdentifier("home.title")
 
                 Text("\(filteredAndSortedPlanets.count) planets")
                     .font(.system(size: 14, weight: .medium, design: .rounded))
@@ -245,6 +246,7 @@ struct HomeScreenView: View {
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .foregroundStyle(foregroundColor)
+                .accessibilityIdentifier("home.searchField")
 
             if !searchText.isEmpty {
                 Button {
