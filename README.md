@@ -15,7 +15,7 @@ The app shows Star Wars planets, caches them locally with SwiftData, and support
 
 ## Screenshots
 
-Here are a few sample screens from the app. you can find more in Screenshot folder. There are screen recordings as well.
+Here are a few sample screens from the app. you can find more in Screenshot folder.
 
 | Splash | Home |
 | --- | --- |
